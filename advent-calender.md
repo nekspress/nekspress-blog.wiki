@@ -15,13 +15,14 @@
 
 1. リポジトリをフォーク
     (Neskpress blog repo)[Blog repository]を開き、右上の`fork`を行う
-    ![1](https://user-images.githubusercontent.com/7902223/70369847-b9706000-1902-11ea-9cc1-e8e67841c2a3.png)
+    ![1](https://user-images.githubusercontent.com/7902223/70370394-2b987300-190a-11ea-9d8f-490297dd5a48.png)
 
 
 1. forkしたgitリポジトリをクローンする
-    開いたページからリポジトリのアドレスをコピーする
-    こういうやつ
 
+    開いたページからリポジトリのアドレスをコピーする
+
+    こういうやつ
     ```
     https://github.com/magcho/nekspress-blog.git
       OR
@@ -29,6 +30,8 @@
     ```
 
 1. 自分のPCにクローンする
+
+    ![2](https://user-images.githubusercontent.com/7902223/70370392-2b987300-190a-11ea-80ec-b085eb698eec.png)
 
     ```bash
     $ git clone {コピーしたgitリポジトリのアドレス}
@@ -38,9 +41,11 @@
 
 
 1. 自分の作業ディレクトリを作る
+
     `nekspress-blog/src/pages/articles/`下に自分のユーザ名のディレクトリを作成する
 
 1. 作業ディレクトリに記事をかくmarkdownファイルを作成する
+
     ファイル名はなんでもいいです。拡張子は`.md`
 
     テンプレがあるのでコピペして、必要事項を書き換えてから記事を書いていく
@@ -128,10 +133,15 @@
 1. プルリクエストを作る
 
 	本番サーバーに送るためにPR（プルリクエスト）を作る。マージ権はmagchoが持ってるから何かやらかしても大丈夫。
-	
+
+        ![3](https://user-images.githubusercontent.com/7902223/70370391-2affdc80-190a-11ea-89f1-9e09fefa09a0.png)
+	![4](https://user-images.githubusercontent.com/7902223/70370395-2c310980-190a-11ea-9294-839a155f9787.png)
+
 	PRコメントを適当に書いてPRを発行するとCIが勝手に走る。
 	
-	
+	![5](https://user-images.githubusercontent.com/7902223/70370396-2c310980-190a-11ea-88e6-bdf3f6298eec.png)
+        ![6](https://user-images.githubusercontent.com/7902223/70370393-2b987300-190a-11ea-8731-50bd4526d198.png)
+
 	緑のチェックがついたらビルド終わり、`deploy/netlify`の横の`Details`をクリックするとプレビューが出るので確認
 	
 	修正したかったら`*.md`を修正してcommit->pushすると勝手にPRの画面に追加されて、同じ様にビルド->プレビューができる。
@@ -147,4 +157,5 @@
 
 
 ## メモ
+
   - Nekspressのslackのblogチャンネルにbotが情報を流しているのでビルド状況を確認できる
