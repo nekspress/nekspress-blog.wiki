@@ -3,91 +3,148 @@
 
 ## やること
 - git・Githubの基本的な操作、PR
-- markdownで文章を書くこと
+- markdownで文章を書く
 
-1. リポジトリの共同開発権限を取得する
-
-[権限取得](https://github.com/magcho/nekspress-blog/invitations)をクリックして権限を取得する。
-
-2. gitリポジトリをクローンする
-```
-git clone git@github.com:magcho/nekspress-blog.git
-```
-
-3. 
+ブログはmasterブランチを自動でビルドして[公開](https://nekspress-blog.netlify.com/)する様にCIを組んであります
+今回はOSSではオーソドックスで、事故っても他人に迷惑をかけにくいforkとPR方式でやります
 
 
-## 読んでほしいこと
+# How to
 
-- origin/masterブランチに変更があるとClが走って本番環境にデプロイされます。
-- ブランチモデル等の指定はありませんが必ずorigin/masterへはマージではなくPRを利用してください。
-- PRが発行されるとClが走りプレビュー用のURLとPR発行通知がNekspress slackの#blogに飛びます、そこで記事の筆者以外の人からのレビューを受け、筆者以外の人にPRをマージしてもらってください。
-- このリポジトリをforkせずに利用する場合は`origin/{username}/〇〇`のようにユーザー名下のブランチで行なってください。
+説明内の`$`で始まる部分はターミナルで実行するコマンドです
+
+1. リポジトリをフォーク
+    (Neskpress blog repo)[Blog repository]を開き、右上の`fork`を行う
+    ![1](https://user-images.githubusercontent.com/7902223/70369847-b9706000-1902-11ea-9cc1-e8e67841c2a3.png)
 
 
-# Nekspress blogの書き方の一例
+1. forkしたgitリポジトリをクローンする
+    開いたページからリポジトリのアドレスをコピーする
+    こういうやつ
 
-1. このリポジトリをcloneする
     ```
-    git clone https://gitlab.com/nekspress/blog.git
+    https://github.com/magcho/nekspress-blog.git
+      OR
+    git@github.com:magcho/nekspress-blog.git
     ```
-1. 自分用の作業ブランチを作る
-    ```
-    git checkout -b {username}/{好きな名前}
-    ```
-2. `/blog/src/src/pages/articles/`に自分の名前のディレクトリを作る
 
-    *※ディレクトリ名は英数字で、大文字小文字の区別はありません。*
-
-
-    このディレクトリが個人用のファイルなどを置く場所になります、このディレクトリ内では好きにファイルやディレクトリを作成することができます。
-
-3. 記事を書くMarkdownファイルを用意します。
-
-    - ファイル名を好きに設定することができます。`{fileName}.md`
-    - ファイルの先頭にYAML FrontMatter記法でブログの詳細を記載してください
-
-4. 記事を書き終えたら変更をリモートに送信
-
-    この時他の人がすでにリモートのmasterにコミットしているかもしれないので先にプルをすることをオススメします
+1. 自分のPCにクローンする
 
     ```bash
-    git add -A
-    git commit
-    git pull
-    git push
+    $ git clone {コピーしたgitリポジトリのアドレス}
+    
+    (例) $ git clone git@github.com:magcho/nekspress-blog.git
     ```
 
 
-## YAML FrontMatter記法について
+1. 自分の作業ディレクトリを作る
+    `nekspress-blog/src/pages/articles/`下に自分のユーザ名のディレクトリを作成する
 
-markdownにメタ情報を記載するためのフォーマットです。Nekspress blogでは以下の情報が必須です、この記法にエラーがあるとデプロイに失敗します。
+1. 作業ディレクトリに記事をかくmarkdownファイルを作成する
+    ファイル名はなんでもいいです。拡張子は`.md`
 
-記法の例です。適宜書き換えてください。
-*冗長でごめんなさい、そのうち改修します。*
-```
----
-title: Nekspress blogをつくった
-path: /Nekspress blogをつくった/
-date: 2018-11-23
-category: "magcho"
-tags:
- - gatsbyjs
- - web
-draft: false
-description: "" 
-layout: post
----
-```
+    テンプレがあるのでコピペして、必要事項を書き換えてから記事を書いていく
+
+    画像を入れたい場合はコミットに含めて相対パスで指定すればOK
+	
+
+	以下テンプレ
+	```
+	---
+	title: 開発環境のお話【1日目】
+	path: /開発環境のお話【1日目】/
+	date: 2019-12-01
+	category: "magcho"
+	tags:
+		- アドベントカレンダー
+	draft: false
+	description: "" 
+	layout: post
+    ---
+
+	//////////////////////////ここ以下は好きに書いていいところ、参考用に1日目のを書いときます
+
+    # 突然！私の開発環境
+
+    ## マシン周り
+    - PC
+      - MacBook Pro 13.3-inch 4 port
+    - OS
+      - MacOS(Mojave)
+    - キーボード
+      - MBP標準(us)
+      - Lily58
+    - マウス
+      - なし
+     
+     
+    ## エディタ周り
+    - エディタ **emacs**
+      - 起動時間が短い
+      - vimのようなモードの概念がない
+      - ESCを触らなくても使える
+      - 設定、カスタマイズ、パッケージ開発のしやすさ
+      - 入力補完, lint, formatter連携
+     
+    - 今のエディタにたどり着いた遍歴
+      サクラエディタ -> atom -> VSCode -> emacs
+      
+
+     
+    ## ターミナル周り
+    - ターミナル **iTerm2**
+      - どんな時でも呼び出せる
+    - shell: **zsh**
+      - プラグインで入力補完や曖昧検索ができる
+      - gitのブランチ名を表示できる
+    - その他
+      - tmux
+      - dotz
+    - フォント **SF MonoSquare(カスタム)**
+      - 搭載されているグリフ(絵文字)の多さ
+      - スクリプトで生成されているのでフォントをカスタマイズしやすい
+      
+  
+    ## まとめ
+	```
 
 
-### 記法の意味
 
-- title: 記事名
-- path: 公開されるURI
-- date: 書いた日付。`YYYY-MM-DD`のフォーマットで記述してください
-- category: 自分の名前(カテゴリーってなってるけど気にせずauthor nameを書いてね)
-- tags: タグをリスト形式で書くところ、タグは好きにつけてください。
-- draft: trueにしておくと非公開にできます。公開時はfalseです。
-- description: 記事の概要を書くところ、任意です。書いとくとトップページに表示されます、書かないときは`description: ""`としておいてください。
-- layout: ここはそのままにしておいてください。`layout: post`
+1. コミットを作成する
+
+	```bash
+	 git add -A
+	 git commit
+	 git push
+	```
+
+	プッシュ先が指定されていない〜みたいなエラーが出たら、エラーメッセージに出ているコマンドをコピペすれば多分大丈夫
+	
+	```bash
+	# こんなの↓
+	$ git push --set-upstream origin master
+	```
+
+1. プルリクエストを作る
+
+	本番サーバーに送るためにPR（プルリクエスト）を作る。マージ権はmagchoが持ってるから何かやらかしても大丈夫。
+	
+	PRコメントを適当に書いてPRを発行するとCIが勝手に走る。
+	
+	
+	緑のチェックがついたらビルド終わり、`deploy/netlify`の横の`Details`をクリックするとプレビューが出るので確認
+	
+	修正したかったら`*.md`を修正してcommit->pushすると勝手にPRの画面に追加されて、同じ様にビルド->プレビューができる。
+	
+1. PRのレビューを依頼
+
+	修正し終わり公開できる様になったらmagchoに知らせてPRをマージしてもらう
+	
+	これで勝手にブログが公開されておしまい🍣
+
+
+
+
+
+## メモ
+  - Nekspressのslackのblogチャンネルにbotが情報を流しているのでビルド状況を確認できる
