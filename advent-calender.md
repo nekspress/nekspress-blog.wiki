@@ -21,7 +21,7 @@
 1. forkしたgitリポジトリをクローンする
 
     開いたページからリポジトリのアドレスをコピーする
-
+ 　　![2](https://user-images.githubusercontent.com/7902223/70370392-2b987300-190a-11ea-80ec-b085eb698eec.png)
     こういうやつ
     ```
     https://github.com/magcho/nekspress-blog.git
@@ -31,7 +31,6 @@
 
 1. 自分のPCにクローンする
 
-    ![2](https://user-images.githubusercontent.com/7902223/70370392-2b987300-190a-11ea-80ec-b085eb698eec.png)
 
     ```bash
     $ git clone {コピーしたgitリポジトリのアドレス}
