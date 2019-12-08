@@ -14,6 +14,7 @@
 説明内の`$`で始まる部分はターミナルで実行するコマンドです
 
 1. リポジトリをフォーク
+
     [Blog repository](https://github.com/nekspress/nekspress-blog)を開き、右上の`fork`を行う
     ![1](https://user-images.githubusercontent.com/7902223/70370394-2b987300-190a-11ea-9d8f-490297dd5a48.png)
 
