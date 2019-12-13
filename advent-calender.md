@@ -6,6 +6,7 @@
 - markdownで文章を書く
 
 ブログはmasterブランチを自動でビルドして[公開](https://nekspress-blog.netlify.com/)する様にCIを組んであります
+
 今回はOSSではオーソドックスで、事故っても他人に迷惑をかけにくいforkとPR方式でやります
 
 
@@ -61,7 +62,7 @@
 	date: 2019-12-01
 	category: "magcho"
 	tags:
-		- アドベントカレンダー
+	  - アドベントカレンダー
 	draft: false
 	description: "" 
 	layout: post
@@ -132,10 +133,9 @@
 
 1. プルリクエストを作る
 
-	本番サーバーに送るためにPR（プルリクエスト）を作る。マージ権はmagchoが持ってるから何かやらかしても大丈夫。
-
-        ![3](https://user-images.githubusercontent.com/7902223/70370391-2affdc80-190a-11ea-89f1-9e09fefa09a0.png)
-	![4](https://user-images.githubusercontent.com/7902223/70370395-2c310980-190a-11ea-9294-839a155f9787.png)
+    本番サーバーに送るためにPR（プルリクエスト）を作る。マージ権はmagchoが持ってるから何かやらかしても大丈夫。
+    ![3](https://user-images.githubusercontent.com/7902223/70370391-2affdc80-190a-11ea-89f1-9e09fefa09a0.png)
+    ![4](https://user-images.githubusercontent.com/7902223/70370395-2c310980-190a-11ea-9294-839a155f9787.png)
 
 	PRコメントを適当に書いてPRを発行するとCIが勝手に走る。
 	
